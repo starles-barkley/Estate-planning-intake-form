@@ -1,0 +1,380 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <title>Estate Planning Data Sheet - Coffman & Seidenberger, PLLC</title>
+    <style>
+      :root { --w: 900px; }
+      * { box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 0; background: #f7f7f8; }
+      .wrap { max-width: var(--w); margin: 3rem auto; background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.06); padding: 2rem; }
+
+      .logo { text-align: center; margin-bottom: 1.5rem; }
+      .logo img { max-height: 120px; max-width: 400px; height: auto; width: auto; }
+
+      h1 { margin: 0 0 .25rem 0; font-size: 1.6rem; text-align: center; color: #2c5282; }
+      .subtitle { text-align: center; color: #718096; margin-bottom: 1.5rem; font-size: .95rem; }
+      h2 { margin: 1.5rem 0 1rem 0; font-size: 1.2rem; color: #2d3748; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+      h3 { margin: 1rem 0 .5rem; font-size: 1rem; color: #2d3748; }
+
+      fieldset { border: 1px solid #e2e8f0; border-radius: 12px; margin: 1rem 0; padding: 1rem 1rem 0.5rem; }
+      legend { padding: 0 .5rem; font-weight: 700; color: #2d3748; }
+      label { display:block; margin:.25rem 0 .25rem; font-weight:600; color: #4a5568; font-size: .9rem; }
+      input, textarea, select { width:100%; padding:.65rem .75rem; margin-bottom:.75rem; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 14px; transition: border-color 0.2s; font-family: inherit; }
+      input:focus, textarea:focus, select:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1); }
+      textarea { min-height: 70px; resize: vertical; }
+
+      .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .grid-3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+      .required { color: #e53e3e; }
+
+      .checkbox-wrapper { margin-bottom: 1rem; display: flex; align-items: flex-start; }
+      .checkbox-wrapper input[type="checkbox"] { width: auto; margin-right: 0.5rem; margin-bottom: 0; margin-top: 3px; }
+      .checkbox-wrapper label { font-weight: 500; margin: 0; }
+
+      details { margin-bottom: .75rem; border: 1px dashed #cbd5e0; border-radius: 10px; padding: .5rem .75rem; }
+      details summary { cursor: pointer; font-weight: 700; color: #2c5282; padding: .25rem 0; }
+      details[open] summary { margin-bottom: .5rem; }
+
+      .note { color: #718096; font-size: .85rem; margin: -0.25rem 0 .75rem; }
+
+      button { width: 100%; padding: .9rem; background: #2c5282; color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+      button:hover { background: #2a4a75; }
+      button:disabled { background: #a0aec0; cursor: not-allowed; }
+
+      .error-msg { color: #e53e3e; font-size: .85rem; margin: -0.5rem 0 .75rem; display: none; }
+      #formError { display: none; background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="logo"><img src="coffman-seidenberger-logo.png" alt="Coffman & Seidenberger, PLLC"></div>
+      <h1>Estate Planning Data Sheet</h1>
+      <p class="subtitle">Please complete as much of this form as you can. You can gather documents (deeds, statements, policies) later — estimates are fine for now.</p>
+
+      <form id="intakeForm">
+        <fieldset>
+          <legend>Client</legend>
+          <div class="grid">
+            <div>
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" name="client_name" required>
+              <label>Occupation</label>
+              <input type="text" name="client_occupation">
+              <label>Date of Birth</label>
+              <input type="date" name="client_dob">
+              <label>Place of Birth</label>
+              <input type="text" name="client_pob">
+              <label>Home Address</label>
+              <textarea name="client_home_address"></textarea>
+            </div>
+            <div>
+              <label>Telephone <span class="required">*</span></label>
+              <input type="tel" name="client_telephone" required>
+              <label>Business Telephone</label>
+              <input type="tel" name="client_bus_telephone">
+              <label>SSN</label>
+              <input type="text" name="client_ssn" placeholder="XXX-XX-XXXX">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Client's Spouse (if applicable)</legend>
+          <div class="grid">
+            <div>
+              <label>Full Name</label>
+              <input type="text" name="spouse_name">
+              <label>Occupation</label>
+              <input type="text" name="spouse_occupation">
+              <label>Date of Birth</label>
+              <input type="date" name="spouse_dob">
+              <label>Place of Birth</label>
+              <input type="text" name="spouse_pob">
+              <label>Home Address (if different)</label>
+              <textarea name="spouse_home_address"></textarea>
+            </div>
+            <div>
+              <label>Telephone</label>
+              <input type="tel" name="spouse_telephone">
+              <label>Business Telephone</label>
+              <input type="tel" name="spouse_bus_telephone">
+              <label>SSN</label>
+              <input type="text" name="spouse_ssn" placeholder="XXX-XX-XXXX">
+            </div>
+          </div>
+          <div class="error-msg" id="spousePhoneError">Spouse telephone is required when a spouse name is entered.</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Marriage</legend>
+          <div class="grid">
+            <div>
+              <label>Date / Place of Marriage</label>
+              <input type="text" name="marriage_date_place">
+              <label>Length of Residence in this State</label>
+              <input type="text" name="residence_length_state">
+            </div>
+            <div>
+              <label>Prior Residences During Marriage</label>
+              <input type="text" name="prior_residences">
+              <label>Prior Marriages</label>
+              <input type="text" name="prior_marriages">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Children</legend>
+          <p class="note">Add details for each child. Leave a section blank if not applicable.</p>
+          <div id="child1"></div>
+          <details><summary>+ Child 2</summary><div id="child2"></div></details>
+          <details><summary>+ Child 3</summary><div id="child3"></div></details>
+          <details><summary>+ Child 4</summary><div id="child4"></div></details>
+        </fieldset>
+
+        <fieldset>
+          <legend>Previous Wills / Living Wills / Powers of Attorney</legend>
+          <label>Describe any gifts client or spouse expects to make to any person or charity in any one year</label>
+          <textarea name="gifts_description"></textarea>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" name="existing_will" id="existing_will">
+            <label for="existing_will">I (or my spouse) have an existing Will or Trust Agreement (please bring a copy)</label>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" name="existing_poa" id="existing_poa">
+            <label for="existing_poa">I (or my spouse) have an existing Power of Attorney / Durable Power of Attorney (please bring a copy)</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Real Property</legend>
+          <p class="note">Net estimated value of each. We'll need copies of deeds to verify how title is held.</p>
+          <div class="grid-3">
+            <div><label>Residence — Client</label><input type="text" name="client_residence_value" placeholder="$"></div>
+            <div><label>Residence — Spouse</label><input type="text" name="spouse_residence_value" placeholder="$"></div>
+            <div></div>
+            <div><label>Recreational Property — Client</label><input type="text" name="client_recreational_value" placeholder="$"></div>
+            <div><label>Recreational Property — Spouse</label><input type="text" name="spouse_recreational_value" placeholder="$"></div>
+            <div></div>
+            <div><label>Investment Property — Client</label><input type="text" name="client_investment_value" placeholder="$"></div>
+            <div><label>Investment Property — Spouse</label><input type="text" name="spouse_investment_value" placeholder="$"></div>
+            <div></div>
+          </div>
+          <label>Total Value of Real Property</label>
+          <input type="text" name="total_real_property_value" placeholder="$">
+        </fieldset>
+
+        <fieldset>
+          <legend>Stocks, Bonds & Closely Held Stock</legend>
+          <label>Publicly traded stocks & bonds (issuer, approx. value — details may be provided later via statement)</label>
+          <textarea name="stocks_bonds_details"></textarea>
+          <label>Closely held stock (company, ownership interest)</label>
+          <textarea name="closely_held_stock_details"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Bank Accounts</legend>
+          <div class="grid">
+            <div>
+              <h3>Client</h3>
+              <label>Checking — Bank & Location</label>
+              <input type="text" name="client_checking_bank">
+              <label>Checking — Approx. Balance</label>
+              <input type="text" name="client_checking_balance" placeholder="$">
+              <label>Savings — Bank & Location</label>
+              <input type="text" name="client_savings_bank">
+              <label>Savings — Approx. Balance</label>
+              <input type="text" name="client_savings_balance" placeholder="$">
+              <label>CDs — Bank & Location</label>
+              <input type="text" name="client_cd_bank">
+              <label>CDs — Amount</label>
+              <input type="text" name="client_cd_amount" placeholder="$">
+            </div>
+            <div>
+              <h3>Spouse</h3>
+              <label>Checking — Bank & Location</label>
+              <input type="text" name="spouse_checking_bank">
+              <label>Checking — Approx. Balance</label>
+              <input type="text" name="spouse_checking_balance" placeholder="$">
+              <label>Savings — Bank & Location</label>
+              <input type="text" name="spouse_savings_bank">
+              <label>Savings — Approx. Balance</label>
+              <input type="text" name="spouse_savings_balance" placeholder="$">
+              <label>CDs — Bank & Location</label>
+              <input type="text" name="spouse_cd_bank">
+              <label>CDs — Amount</label>
+              <input type="text" name="spouse_cd_amount" placeholder="$">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Life Insurance</legend>
+          <div class="grid">
+            <div>
+              <h3>On Life of Client</h3>
+              <label>Company</label><input type="text" name="client_ins_company">
+              <label>Face Amount</label><input type="text" name="client_ins_face_amount" placeholder="$">
+              <label>Loans Outstanding on Policy</label><input type="text" name="client_ins_loans" placeholder="$">
+              <label>Type (term, ordinary life, other)</label><input type="text" name="client_ins_type">
+              <label>Owner of Policy</label><input type="text" name="client_ins_owner">
+              <label>Beneficiary 1</label><input type="text" name="client_ins_beneficiary1">
+              <label>Beneficiary 2</label><input type="text" name="client_ins_beneficiary2">
+            </div>
+            <div>
+              <h3>On Life of Client's Spouse</h3>
+              <label>Company</label><input type="text" name="spouse_ins_company">
+              <label>Face Amount</label><input type="text" name="spouse_ins_face_amount" placeholder="$">
+              <label>Loans Outstanding on Policy</label><input type="text" name="spouse_ins_loans" placeholder="$">
+              <label>Type (term, ordinary life, other)</label><input type="text" name="spouse_ins_type">
+              <label>Owner of Policy</label><input type="text" name="spouse_ins_owner">
+              <label>Beneficiary 1</label><input type="text" name="spouse_ins_beneficiary1">
+              <label>Beneficiary 2</label><input type="text" name="spouse_ins_beneficiary2">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tangible Personal Property</legend>
+          <div class="grid-3">
+            <div><label>Jewelry</label><input type="text" name="jewelry" placeholder="$"></div>
+            <div><label>Antiques</label><input type="text" name="antiques" placeholder="$"></div>
+            <div><label>Art Objects</label><input type="text" name="art_objects" placeholder="$"></div>
+            <div><label>Automobiles</label><input type="text" name="automobiles" placeholder="$"></div>
+            <div><label>Boats</label><input type="text" name="boats" placeholder="$"></div>
+            <div><label>Stamps, Coins or Other Collections</label><input type="text" name="collections" placeholder="$"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Employee Benefit Plans</legend>
+          <div class="grid">
+            <div><label>Client's interest in any employee benefit plans</label><textarea name="client_benefit_plans"></textarea></div>
+            <div><label>Spouse's interest in any employee benefit plans</label><textarea name="spouse_benefit_plans"></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Advisors</legend>
+          <div class="grid">
+            <div>
+              <label>Physician</label><input type="text" name="physician_name">
+              <label>Physician — Address / Phone</label><input type="text" name="physician_contact">
+            </div>
+            <div>
+              <label>Dentist</label><input type="text" name="dentist_name">
+              <label>Dentist — Address / Phone</label><input type="text" name="dentist_contact">
+            </div>
+          </div>
+          <label>Priest, Minister, Rabbi or Other Religious Counselor</label>
+          <input type="text" name="clergy_name">
+          <label>Religious Counselor — Address / Phone</label>
+          <input type="text" name="clergy_contact">
+        </fieldset>
+
+        <button type="submit" id="submitBtn">Submit Estate Planning Data Sheet</button>
+        <div id="formError"></div>
+      </form>
+    </div>
+
+    <template id="childTemplate">
+      <div class="grid">
+        <div>
+          <label>Name</label><input type="text" data-field="name">
+          <label>Date of Birth</label><input type="date" data-field="dob">
+          <label>Place of Birth</label><input type="text" data-field="pob">
+          <label>Age</label><input type="text" data-field="age">
+          <label>SSN</label><input type="text" data-field="ssn">
+          <label>Address</label><textarea data-field="address"></textarea>
+        </div>
+        <div>
+          <label>Occupation</label><input type="text" data-field="occupation">
+          <label>Spouse's Name</label><input type="text" data-field="spouse_name">
+          <label>Names/Ages of Children</label><input type="text" data-field="children_names_ages">
+          <label>Special Needs of this Child</label><input type="text" data-field="special_needs">
+          <label>Note if Adopted, Divorced or Separated</label><input type="text" data-field="adopted_divorced_separated">
+        </div>
+      </div>
+    </template>
+
+    <script>
+      const tpl = document.getElementById('childTemplate');
+      for (let n = 1; n <= 4; n++) {
+        const host = document.getElementById('child' + n);
+        const clone = tpl.content.cloneNode(true);
+        clone.querySelectorAll('[data-field]').forEach(el => {
+          el.name = `child${n}_${el.dataset.field}`;
+        });
+        host.appendChild(clone);
+      }
+
+      const form = document.getElementById('intakeForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formError = document.getElementById('formError');
+      const spousePhoneError = document.getElementById('spousePhoneError');
+
+      function buildPayload(fd) {
+        const payload = {};
+        const children = { child1: {}, child2: {}, child3: {}, child4: {} };
+        for (const [key, value] of fd.entries()) {
+          const m = key.match(/^child(\d)_(.+)$/);
+          if (m) {
+            children[`child${m[1]}`][m[2]] = value;
+          } else {
+            payload[key] = value;
+          }
+        }
+        Object.assign(payload, children);
+        payload.existing_will = fd.has('existing_will');
+        payload.existing_poa = fd.has('existing_poa');
+        payload.intake_date = new Date().toLocaleDateString('en-US');
+        return payload;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formError.style.display = 'none';
+        spousePhoneError.style.display = 'none';
+
+        const fd = new FormData(form);
+        const payload = buildPayload(fd);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch('/submit-intake', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (!res.ok) {
+            if (data.details) {
+              const spouseIssue = data.details.find(d => d.path.includes('spouse_telephone'));
+              if (spouseIssue) spousePhoneError.style.display = 'block';
+            }
+            formError.textContent = data.message || data.error || 'Something went wrong. Please try again.';
+            formError.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Estate Planning Data Sheet';
+            return;
+          }
+
+          window.location.href = '/success';
+        } catch (err) {
+          formError.textContent = 'Network error. Please try again.';
+          formError.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Estate Planning Data Sheet';
+        }
+      });
+    </script>
+  </body>
+</html>

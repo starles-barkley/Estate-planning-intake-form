@@ -1,0 +1,23 @@
+{
+  "name": "estate-planning-intake-app",
+  "version": "1.0.0",
+  "description": "Estate planning data sheet intake form generator for Coffman & Seidenberger, PLLC",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "pizzip": "^3.1.4",
+    "docxtemplater": "^3.42.0",
+    "nodemailer": "^6.9.8",
+    "zod": "^3.22.4",
+    "dotenv": "^16.3.1"
+  },
+  "keywords": ["legal", "estate-planning", "intake", "form", "document-generation"],
+  "author": "Coffman & Seidenberger, PLLC",
+  "license": "ISC"
+}
