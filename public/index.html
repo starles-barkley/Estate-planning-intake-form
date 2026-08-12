@@ -31,6 +31,15 @@
       input:focus, textarea:focus, select:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1); }
       textarea { min-height: 70px; resize: vertical; }
 
+      input[type="date"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background-color: #fff;
+        color: #2d3748;
+        line-height: 1.4;
+      }
+      input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
       .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-width: 0; }
       .grid-3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; min-width: 0; }
       .grid > div, .grid-3 > div { min-width: 0; }
