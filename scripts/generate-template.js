@@ -111,6 +111,7 @@ function childBlock(n) {
       { label: 'Age', field: `${p}age` },
       { label: 'SSN', field: `${p}ssn` },
       { label: 'Address', field: `${p}address` },
+      { label: 'Phone', field: `${p}phone` },
       { label: 'Occupation', field: `${p}occupation` },
       { label: "Spouse's Name", field: `${p}spouse_name` },
       { label: 'Names/Ages of Children', field: `${p}children_names_ages` },
